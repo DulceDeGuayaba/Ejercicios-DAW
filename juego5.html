@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vida Diva - Juego</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+    <link href="style5.css" rel="stylesheet">
+</head>
+
+<body>
+    <h1 class="logo">VIDA DIVA ✨</h1>
+    <div class="contenido-flex">
+
+        <!-- CONTENEDOR PRINCIPAL -->
+        <div class="main-wrapper">
+
+
+            <!-- ================== NAVEGACIÓN DE PESTAÑAS ================== -->
+            <ul class="nav nav-tabs" id="divaTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="juego-tab" data-bs-toggle="tab" data-bs-target="#juego"
+                        type="button" role="tab">Juego</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="closet-tab" data-bs-toggle="tab" data-bs-target="#closet" type="button"
+                        role="tab">Closet</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="ajustes-tab" data-bs-toggle="tab" data-bs-target="#ajustes"
+                        type="button" role="tab">Ajustes</button>
+                </li>
+            </ul>
+
+            <div class="tab-content mt-3" id="divaTabsContent">
+                <!-- ================== INICIO PESTAÑA JUEGO ================== -->
+                <!-- ================== INICIO PESTAÑA JUEGO ================== -->
+                <div class="tab-pane fade show active" id="juego" role="tabpanel">
+                    <div class="contenido-tab sin-padding">
+                        <div class="imagen-juego" id="escena-juego">
+                            <!-- La escena se renderiza aquí -->
+                            <!-- Dentro de #escena-juego -->
+                            <div id="contenedor-escena">
+                                <img id="fondo-escena" src="" class="fondo-escena">
+                                <div id="personajes"></div>
+                                <div id="cuadro-dialogo">
+                                    <p id="texto-dialogo"></p>
+                                    <div id="boton-continuar" class="alinear-derecha">
+                                        <button onclick="continuarDialogo()">➡</button>
+                                    </div>
+                                    <div id="opciones-dialogo" class="opciones-centradas d-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+<!-- closet -->
+<!-- ajustes -->
+
+        <!-- ================== PROTAGONISTA ================== -->
+        <img id="protagonist" src="img/nudediva.png" alt="Protagonista" class="protagonist-img">
+
+        <!-- ================== AUDIO ================== -->
+        <audio id="musicPlayer" preload="auto"></audio>
+
+        <!-- ================== DIV FINAL PUBLICIDAD ================== -->
+        <div class="extra-content">
+            <img src="img/publi2.webp" alt="Publicidad">
+        </div>
+
+        <!-- ================== FOOTER ================== -->
+        <footer>
+            &copy; 2025 Vida Diva ✨ | Todos los derechos reservados.
+        </footer>
+
+
+        <!-- ================== SCRIPTS ================== -->
+        <!-- bootstrap script -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // FUNCIONES DE AJUSTES, CANCIONES Y MUSICA
+            // funciones de closet
+
+            // SCRIPTS DE JUEGOOOO PESTAÑA JUEGO AQUI!!!!!!!!!!!!!!!!!!!!
+            // JUEGO AQUI !!!!!!!!!!! !!!!!!!!! !!!!!!!!!!!!!!
+
+            // sonido de los botones del cuadro de dialogo
+            const sonidoBoton = new Audio('music/sonidoBoton2.mp3');
+            sonidoBoton.volume = 1; // Asegúrate de que el volumen sea máximo
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const botonesDialogo = document.querySelectorAll('#boton-continuar button, #opciones-dialogo button');
+
+                botonesDialogo.forEach(boton => {
+                    boton.addEventListener('click', () => {
+                        sonidoBoton.play();
+                    });
+                });
+            });
+
+            // 1er script
+            // Escena actual
+            let escena = 0;
+            let paso = 0;
+
+            // Lista de diálogos paso a paso
+            const juego = [
+                {
+                    fondo: "img/black.webp",
+                    personajes: [],
+                    dialogos: [
+                        { tipo: "accion", accion: () => { } }, // click para revelar
+                        { tipo: "fondo", fondo: "img/room.jpg" },
+                        { tipo: "personaje", personaje: { src: "img/DivaFrontal.png", posicion: "izquierda" } },
+                        { tipo: "texto", texto: "Diva: ¡Otro día para salir a devorar! Mmmm, me falta ropa ¿A dónde voy hoy a conseguirla?" },
+                        { tipo: "texto", texto: "Diva: Necesito encontrar algo fabuloso ya mismo." },
+                        {
+                            tipo: "opciones", opciones: [
+                                { texto: "Tiendas del barrio", accion: () => cargarEscenaBarrio() },
+                                { texto: "Centro comercial", accion: () => alert("Próximamente...") }
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            // Mostrar escena
+            function mostrarPaso() {
+                const pasoActual = juego[escena].dialogos[paso];
+
+                // Limpiar
+                document.getElementById('opciones-dialogo').classList.add('d-none');
+                document.getElementById('opciones-dialogo').innerHTML = '';
+                document.getElementById('boton-continuar').style.display = 'flex';
+
+                if (pasoActual.tipo === "fondo") {
+                    document.getElementById("fondo-escena").src = pasoActual.fondo;
+                    continuarDialogo();
+                } else if (pasoActual.tipo === "personaje") {
+                    const personajes = document.getElementById("personajes");
+                    personajes.innerHTML = `<img src="${pasoActual.personaje.src}" style="left: 10%;">`;
+                    continuarDialogo();
+                } else if (pasoActual.tipo === "texto") {
+                    document.getElementById("texto-dialogo").innerHTML = pasoActual.texto;
+                } else if (pasoActual.tipo === "opciones") {
+                    document.getElementById("boton-continuar").style.display = 'none';
+                    const contenedor = document.getElementById('opciones-dialogo');
+                    contenedor.classList.remove('d-none');
+                    pasoActual.opciones.forEach(op => {
+                        const b = document.createElement('button');
+                        b.innerText = op.texto;
+                        b.onclick = op.accion;
+                        contenedor.appendChild(b);
+                    });
+                } else if (pasoActual.tipo === "accion") {
+                    // Espera clic del usuario
+                    document.getElementById("escena-juego").addEventListener('click', continuarDialogo, { once: true });
+                }
+            }
+
+            function continuarDialogo() {
+                paso++;
+                if (paso < juego[escena].dialogos.length) {
+                    mostrarPaso();
+                }
+            }
+
+            // Cargar nueva escena
+            function cargarEscenaBarrio() {
+                escena = 1;
+                paso = 0;
+                document.getElementById("personajes").innerHTML = '';
+                juego[1] = {
+                    fondo: "img/tiendasDelBarrio.jpg",
+                    personajes: [],
+                    dialogos: [
+                        { tipo: "accion", accion: () => { } },
+                        { tipo: "personaje", personaje: { src: "img/DivaFrontal.png", posicion: "izquierda" } },
+                        { tipo: "personaje", personaje: { src: "img/JennyferFrontal.png", posicion: "derecha" } },
+                        { tipo: "texto", texto: "Jennyfer: OMG!!! Hola bestieee 😘<br>Diva: Omg holiiii!! 😘😘<br>Jennyfer: Holiii!!! uwu" },
+                        { tipo: "texto", texto: "Vamos a la tienda, obvio." },
+                        {
+                            tipo: "opciones", opciones: [
+                                { texto: "Abrir closet", accion: () => document.querySelector('#closet-tab').click() }
+                            ]
+                        }
+                    ]
+                };
+                mostrarPaso();
+            }
+
+            // Iniciar juego
+            document.addEventListener('DOMContentLoaded', () => {
+                mostrarPaso();
+            });
+
+        </script>
+</body>
+
+</html>

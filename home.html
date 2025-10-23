@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novela Visual</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        
+        /* Estilos de la pantalla de inicio */
+        #home {
+            width: 100%;
+            height: 100vh;
+            background-image: url('img/corazonmorado.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Estilos del logo */
+        .logo {
+            font-size: 10rem;
+            color: #ffb3e6;
+            font-family: 'Berkshire Swash', cursive;
+            text-shadow: 2px 2px 0 #f48fb1,
+                4px 4px 0 #e57399,
+                6px 6px 0 #d16f91,
+                8px 8px 0 #b65a7c,
+                10px 10px 30px rgba(0, 0, 0, 0.3);
+            animation: moveElement 2s ease-in-out infinite;
+        }
+
+        /* Botón principal */
+        #start-btn {
+            padding: 15px 30px;
+            font-size: 2rem;
+            font-family: 'Berkshire Swash', cursive;
+            background: #ffb3e6;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 15px;
+            box-shadow: 2px 2px 0 #f48fb1,
+                4px 4px 0 #e57399,
+                6px 6px 0 #d16f91,
+                8px 8px 0 #b65a7c,
+                10px 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        #start-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Fondo del pop-up */
+        #popup-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+        }
+
+        /* Contenedor del pop-up */
+        .popup {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .popup p {
+            font-size: 1.5rem;
+            color: #8a4a63;
+            margin-bottom: 15px;
+            font-family: 'Berkshire Swash', cursive;
+        }
+
+        .popup button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Berkshire Swash', cursive;
+            margin-bottom: 10px;
+        }
+
+        .btn-register {
+            background: #ffb3e6;
+            color: white;
+        }
+
+        .btn-login {
+            background: #d16f91;
+            color: white;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #d16f91;
+        }
+
+        .close-btn:hover {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="home">
+        <h1 class="logo">VIDA DIVA</h1>
+        <button id="start-btn">Inicio</button>
+    </div>
+
+    <!-- Pop-up de inicio de sesión -->
+    <div id="popup-bg">
+        <div class="popup">
+            <span class="close-btn">&times;</span>
+            <p>¿No estás registrada?</p>
+            <button class="btn-register" onclick="window.location.href='registro.html'">¡Regístrate ahora!</button>
+            <p>¿Ya eres DIVA con nosotros?</p>
+            <button class="btn-login" onclick="window.location.href='login.html'">Inicia sesión</button>
+        </div>
+    </div>
+
+    <!-- Pop-up de Registro -->
+    <div id="popup-registro" class="popup-bg">
+        <div class="popup">
+            <span class="close-btn" onclick="cerrarPopup()">×</span>
+            <h2>Registro</h2>
+            <input type="text" id="reg-usuario" placeholder="Usuario">
+            <input type="password" id="reg-contrasena" placeholder="Contraseña">
+            <button onclick="registrar()">Registrarse</button>
+            <button onclick="cerrarPestaña()">Cerrar Pestaña</button>
+            <p id="mensaje-reg"></p>
+        </div>
+    </div>
+
+    <!-- Pop-up de Inicio de Sesión -->
+    <div id="popup-login" class="popup-bg">
+        <div class="popup">
+            <span class="close-btn" onclick="cerrarPopup()">×</span>
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="login-usuario" placeholder="Usuario">
+            <input type="password" id="login-contrasena" placeholder="Contraseña">
+            <button onclick="iniciarSesion()">Ingresar</button>
+            <p id="mensaje-login"></p>
+        </div>
+    </div>
+
+
+    <script>
+        function mostrarPopup(tipo) {
+            document.getElementById(popup-${tipo}).style.display = 'flex';
+        }
+
+        function cerrarPopup() {
+            document.querySelectorAll('.popup-bg').forEach(popup => popup.style.display = 'none');
+        }
+
+        function registrar() {
+            let usuario = document.getElementById('reg-usuario').value;
+            let contrasena = document.getElementById('reg-contrasena').value;
+
+            fetch('registro.php', {
+                method: 'POST',
+                body: new URLSearchParams({ usuario, contrasena })
+            }).then(res => res.text()).then(data => {
+                document.getElementById('mensaje-reg').textContent = data;
+            });
+        }
+
+        function iniciarSesion() {
+            let usuario = document.getElementById('login-usuario').value;
+            let contrasena = document.getElementById('login-contrasena').value;
+
+            fetch('login.php', {
+                method: 'POST',
+                body: new URLSearchParams({ usuario, contrasena })
+            }).then(res => res.text()).then(data => {
+                document.getElementById('mensaje-login').textContent = data;
+            });
+        }
+        function cerrarPestaña() {
+            window.open('', '_self', '');
+            window.close();
+        }
+    </script>
+
+</body>
+
+</html>

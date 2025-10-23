@@ -1,0 +1,738 @@
+/* ====== GENERAL ====== */
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, strong, .capitulo-card, .btn-custom, .nav-link {
+  font-family: 'Berkshire Swash', cursive !important;
+  font-weight: bold !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+body {
+padding-bottom: 100px;
+background-image: url('img/wallpaper1.jpeg');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+font-family: 'Berkshire Swash', cursive;
+color: black;
+min-height: 100vh;
+margin: 0;
+padding: 0;
+scroll-behavior: smooth;
+}
+* {
+  font-family: 'Berkshire Swash', cursive !important;
+}
+
+
+.logo {
+font-size: 2.8rem;
+color: #ffdef2;
+text-shadow: 2px 2px 0 #f3a9ca, 4px 4px 0 #e26fa9;
+animation: floatLogo 2s ease-in-out infinite;
+text-align: center;
+margin-top: 20px;
+}
+
+@keyframes floatLogo {
+0% { transform: translateY(0); }
+50% { transform: translateY(-5px); }
+100% { transform: translateY(0); }
+}
+
+/* ====== MENÚ DE PESTAÑAS ====== */
+
+.nav-tabs {
+display: flex;
+justify-content: center;
+gap: 20px;
+border-bottom: none;
+margin-bottom: 0;
+}
+
+.nav-tabs .nav-link {
+background-color: #ffd6eb;
+border: none;
+font-weight: bold;
+color: #333;
+font-family: 'Berkshire Swash', cursive;
+padding: 10px 20px;
+}
+
+.nav-tabs .nav-link.active {
+background-color: #ffb3da;
+color: #000;
+}
+
+/* ====== CONTENEDOR CENTRAL ====== */
+
+.main-wrapper {
+width: 90%;
+max-width: 1200px;
+/* height: 100vh; ❌ NO */
+margin: 0 auto;
+transform: translateX(-18px);
+margin-left: 0,8px;
+background-color: transparent; /* sin color */
+border-radius: 0; /* sin borde redondo */
+overflow: visible;
+box-shadow: none;
+padding: 0;
+}
+.tab-content {
+width: 100%;
+height: 100%;
+display: flex;
+}
+
+.tab-pane {
+width: 100%;
+height: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.contenido-tab {
+width: 100%;
+height: 100%;
+}
+
+#habitacion {
+height: 700px; /* Ajusta según cómo lo quieras ver */
+}
+
+
+.tab-content {
+height: 100%;
+width: 100%;
+flex-grow: 1;
+padding: 0;
+margin: 0;
+}
+
+.tab-pane {
+height: auto;
+overflow: visible;
+}
+.contenido-tab {
+height: 100%;
+padding: 0;
+margin: 0;
+}
+
+
+/* ====== IMÁGENES ====== */
+
+#img-habitacion {
+width: 100%;
+height: 100%;
+object-fit: contain;
+display: block;
+}
+
+
+.contenido-tab img {
+width: 100%;
+height: auto;
+object-fit: contain;
+display: block;
+margin: 0 auto;
+}
+
+
+.imagen-juego {
+width: 100%;
+height: auto;
+position: relative;
+}
+
+.imagen-juego img {
+display: block;
+width: 100%;
+height: auto;
+object-fit: cover;
+}
+
+/* ====== PROTAGONISTA ====== */
+
+/* PROTAGONISTA */
+.protagonist-img {
+position: absolute;
+right: -250px;
+top: 30px;
+max-height: 80vh;
+z-index: 3;
+pointer-events: none;
+}
+
+/* ====== CUADRO DE DIÁLOGO ====== */
+
+.cuadro-dialogo {
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+background: #fff0f5;
+color: #222;
+padding: 20px 150px 20px 200px;
+border-top: 3px solid #ff80bf;
+font-size: 1.1rem;
+font-family: 'Berkshire Swash', cursive;
+box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+min-height: 100px;
+}
+
+/* ====== BURBUJA DE PROTAGONISTA (ESTILO CORAZÓN DE MELÓN) ====== */
+.burbuja-protagonista {
+position: absolute;
+bottom: 110px;
+left: 20px;
+width: 150px;
+height: 150px;
+border: 6px solid #ffb3da;
+border-radius: 50%;
+background-color: white;
+overflow: hidden;
+z-index: 5;
+box-shadow: 0 0 15px #f3a9ca;
+}
+
+.img-prota-cara {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+/* ====== BOTONES ====== */
+
+.btn-custom {
+background-color: #ff80bf;
+border: none;
+color: white;
+font-family: 'Berkshire Swash', cursive;
+padding: 10px 20px;
+border-radius: 10px;
+box-shadow: 0 0 5px #ffaad4;
+transition: 0.3s;
+}
+
+.btn-custom:hover {
+background-color: #f06292;
+transform: scale(1.05);
+}
+
+.opciones {
+margin-top: 10px;
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+/* Estilos para el closet */
+#ajustes {
+height: 600px; /* Más grande que las demás */
+}
+.closet-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px; /* ← esto es lo que crea el espacio entre muñeca y controles */
+  padding: 30px 40px;
+}
+
+
+.closet-avatar {
+flex: 1;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.avatar-preview {
+max-height: 100%;
+border: 3px dashed #ffaad4;
+border-radius: 12px;
+background-color: transparent;
+box-shadow: 0 0 10px #ff99cc;
+}
+
+.closet-controls {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.opciones-ropa {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+}
+
+.btn-ropa {
+background: none;
+border: none;
+padding: 0;
+cursor: pointer;
+}
+
+.btn-ropa img {
+height: 80px;
+border-radius: 10px;
+border: 2px solid #ffb3dd;
+transition: all 0.3s;
+}
+
+.btn-ropa:hover img {
+transform: scale(1.05);
+box-shadow: 0 0 10px #ffc6e0;
+}
+
+.btn-guardar {
+background-color: #f06292;
+border: none;
+color: white;
+font-size: 1.2rem;
+padding: 12px 25px;
+border-radius: 12px;
+box-shadow: 0 0 8px #ffb3dd;
+font-family: 'Berkshire Swash', cursive;
+transition: all 0.3s;
+}
+
+.btn-guardar:hover {
+background-color: #ff4081;
+transform: scale(1.05);
+}
+
+/* ====== ZONA ARMARIO ====== */
+.zona-armario {
+position: absolute;
+top: 17%;
+left: 31.5%;
+width: 15%;
+height: 45%;
+cursor: pointer;
+}
+#closet,
+#ajustes {
+background-color: white;
+color: black;
+padding: 20px;
+}
+canvas {
+background-color: transparent !important;
+}
+
+#avatar-preview {
+background-color: transparent !important;
+}
+.fondo-escena {
+width: 100%;
+height: auto;
+object-fit: cover;
+display: block;
+}
+
+.personajes {
+position: absolute;
+top: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+}
+
+.personaje {
+position: absolute;
+max-height: 80%;
+bottom: 0;
+}
+
+.personaje.centro {
+left: 50%;
+transform: translateX(-50%);
+}
+
+.personaje.izquierda {
+left: 10%;
+}
+
+.personaje.derecha {
+right: 10%;
+}
+.btn-ropa.locked {
+  opacity: 0.4;
+  position: relative;
+  pointer-events: none; /* bloquea clics */
+}
+
+.btn-ropa.locked::after {
+  content: "🔒";
+  font-size: 18px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+.btn-bottom.bottom-locked  {
+  opacity: 0.4;
+  position: relative;
+  pointer-events: none; /* bloquea clics */
+  background: none;
+border: none;
+padding: 0;
+cursor: pointer;
+}
+
+.btn-bottom.bottom-locked::after{
+  content: "🔒";
+  font-size: 18px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+
+  
+
+
+/* ====== FOOTER ====== */
+footer {
+background-color: rgba(0, 0, 0, 0.5);
+color: #ffccdd;
+padding: 15px;
+text-align: center;
+font-size: 0.9rem;
+border-top: 2px solid #ff99cc;
+margin-top: auto;
+}
+
+
+/* Cuadro de diálogo tipo Corazón de Melón */
+.cuadro-dialogo-estilo {
+position: relative;
+bottom: 0;
+width: 100%;
+min-height: 150px;
+background-color: white;
+border-top: 3px solid #ff80bf;
+display: flex;
+align-items: center;
+padding: 40px 60px 20px 220px;
+box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+z-index: 5;
+}
+.dialogo-burbuja {
+  width: 160px;
+  height: 160px;
+  border: 6px solid #ffaad4;
+  border-radius: 50%;
+  background-color: white;
+  overflow: hidden;
+  position: absolute;
+  left: 40px;
+  bottom: 100px;
+  z-index: 10;
+  box-shadow: 0 0 15px #ffaad4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cara-redonda {
+  width: 300%;
+  height: auto;
+  object-fit: cover;
+  transform: scale(3.5) translateY(-21px);
+  transform-origin: center top;
+}
+
+
+.dialogo-texto {
+flex-grow: 1;
+font-family: 'Berkshire Swash', cursive;
+font-size: 1.1rem;
+color: #222;
+}
+
+.dialogo-texto strong {
+color: #d40069;
+}
+
+.opciones {
+margin-top: 10px;
+display: flex;
+gap: 10px;
+}
+
+.btn-custom {
+background-color: #ff80bf;
+border: none;
+color: white;
+font-family: 'Berkshire Swash', cursive;
+padding: 10px 20px;
+border-radius: 10px;
+box-shadow: 0 0 5px #ffaad4;
+transition: 0.3s;
+}
+.capitulos-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+padding: 40px;
+justify-items: center;
+}
+
+.capitulo-card {
+width: 200px;
+height: 160px;
+background-color: #ffe0f0;
+border: 3px solid #ff80bf;
+border-radius: 12px;
+box-shadow: 0 0 10px #ffaad4;
+font-family: 'Berkshire Swash', cursive;
+color: #333;
+text-align: center;
+padding: 20px;
+cursor: pointer;
+position: relative;
+transition: transform 0.3s;
+}
+
+.capitulo-card:hover {
+transform: scale(1.05);
+}
+
+.capitulo-card.bloqueado {
+opacity: 0.6;
+pointer-events: none;
+position: relative;
+}
+
+.candado {
+font-size: 1.8rem;
+position: absolute;
+bottom: 10px;
+right: 10px;
+}
+
+
+.btn-custom:hover {
+background-color: #f06292;
+transform: scale(1.05);
+}
+.puntos-display {
+position: absolute;
+top: 20px;
+right: 30px;
+background-color: #fff0f5;
+color: #222;
+padding: 10px 20px;
+border: 2px solid #ff80bf;
+border-radius: 15px;
+font-weight: bold;
+font-family: 'Berkshire Swash', cursive;
+box-shadow: 0 0 10px #ffaad4;
+z-index: 10;
+}
+/* Solo aplica a la pestaña JUEGO */
+.juego-tab {
+background-color: white;
+padding: 20px;
+border-radius: 16px;
+box-shadow: 0 0 20px #ffaad4;
+margin-top: 20px;
+}
+
+.personaje-jennyfer,
+.personaje-axel {
+position: absolute;
+bottom: -120px; /* 👠 más abajo todavía */
+right: 5%;
+height: auto;
+max-height: 85%;
+z-index: 5;
+pointer-events: none;
+animation: entrarJenny 0.5s ease-out;
+}
+
+@keyframes aparecer {
+from { opacity: 0; transform: translateX(30px); }
+to { opacity: 1; transform: translateX(0); }
+}
+.publicidad-banner {
+  max-width: 900px;
+  margin: 30px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 15px #ffaad4;
+}
+
+.img-publicidad {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* ========== RESPONSIVE PARA MÓVILES ========== */
+@media (max-width: 768px) {
+
+  .logo {
+    font-size: 2rem;
+    margin-top: 10px;
+  }
+  #protagonist, 
+  .protagonist-img {
+   display: none !important; 
+  }
+  .nav-tabs .nav-link {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .main-wrapper {
+    width: 100%;
+    transform: none;
+    margin-left: 0;
+    padding: 10px;
+  }
+
+  .capitulos-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .capitulo-card {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    padding: 20px;
+  }
+
+  .closet-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .opciones-ropa {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btn-ropa img {
+    height: 60px;
+  }
+
+  .cuadro-dialogo-estilo {
+    flex-direction: column;
+    padding: 20px 15px 15px 120px;
+    min-height: 120px;
+  }
+  .dialogo-burbuja {
+    width: 80px;
+    height: 80px;
+    left: 20px;
+    bottom: 90px;
+    border-width: 4px;
+    box-shadow: 0 0 8px #ffaad4;
+  }
+
+  .cara-redonda {
+    width: 300%;
+    transform: scale(3.7) translateY(-11px);
+  }
+  .dialogo-texto {
+    font-size: 1rem;
+  }
+
+  .protagonist-img {
+    right: -100px;
+    top: 20px;
+    max-height: 60vh;
+  }
+
+  .personaje-jennyfer,
+  .personaje-axel {
+    bottom: -80px;
+    max-height: 70%;
+    right: 5%;
+  }
+
+  .publicidad-banner {
+    margin: 20px auto;
+    width: 95%;
+  }
+
+  .puntos-display {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+}
+/* ========== AJUSTE PARA PANTALLAS MÁS PEQUEÑAS (como 1600x900 o inferiores) ========== */
+@media (max-width: 1600px) {
+  .main-wrapper {
+    max-width: 900px;
+    padding: 0 30px;
+  }
+
+  .capitulo-card {
+    width: 170px;
+    height: auto;
+  }
+
+  .protagonist-img {
+    right: -130px;
+    top: 40px;
+    max-height: 70vh;
+  }
+
+  .publicidad-banner {
+    max-width: 800px;
+  }
+}
+
+/* ========== RESPONSIVE PARA TABLETS GRANDES (1280x800, 1024x768, etc) ========== */
+@media (max-width: 1280px) {
+  .closet-container {
+    flex-direction: column;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .main-wrapper {
+    padding: 0 20px;
+  }
+
+  .protagonist-img {
+    right: -120px;
+    top: 30px;
+    max-height: 65vh;
+  }
+  .capitulo-card {
+    width: 160px;
+    height: auto;
+  }
+
+  .dialogo-burbuja {
+    width: 100px;
+    height: 100px;
+    left: 20px;
+    bottom: 90px;
+  }
+
+  .cara-redonda {
+    transform: scale(3.4) translateY(-17px);
+  }
+
+  .cuadro-dialogo-estilo {
+    padding: 30px 25px 15px 150px;
+  }
+}

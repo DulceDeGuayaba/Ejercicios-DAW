@@ -1,0 +1,94 @@
+
+  /* INICIO STYLES DE JUEGO PESTAÑA JUEGO AAAAAAAAAAAAAAAAAAAAAAAAAAAAA */
+  
+  /* estilos a partir de la primera escena*/
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+#escena-juego {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh; /* Ocupa el 90% de la ventana */
+}
+
+#contenedor-escena {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Fondo de la escena */
+.fondo-escena {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Personajes */
+#personajes {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#personajes img {
+    position: absolute;
+    bottom: 0;
+    max-height: 100%;
+    max-width: 40%;
+    object-fit: contain;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Cuadro de diálogo */
+#cuadro-dialogo {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20%;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 3;
+}
+
+#cuadro-dialogo p {
+    margin: 0;
+    font-size: 1rem;
+    overflow-y: auto;
+    max-height: 80%;
+}
+
+/* Botón continuar */
+.alinear-derecha {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Opciones */
+.opciones-centradas {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.d-none {
+    display: none;
+}
